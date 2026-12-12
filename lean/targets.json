@@ -34,11 +34,11 @@
         "locator": "Conjecture One in the Two Conjectures section, page two of the supplementary materials, page ten of the PDF.",
         "path": "README.md",
         "prior_credit": "Mao, Wang, Gu, and Li posed the conjecture and proved identification of the even-chain example under the stabilizer promise in the following supplementary section. Their first theorem gives a certification guarantee for the odd open chain with arbitrary input density operators.",
-        "revision": "eb03f161a4310aeef8637f51e3302339694ef8d7",
-        "sha256": "0f36193a8db580ce9876d13f3f5a99bcef7553f8370f3348e6043cca5e92fc64"
+        "revision": "4d39f710fc23cd5829daa96c65c8c61ea407f23a",
+        "sha256": "c060a897355c8fcc625d4b697b142500b1fa0af7d62ccef55b6cfd5d715e9d07"
       },
       "state": "preparing",
-      "target_digest": "e815642d5e5ca35166140da5b197fc100af306d75fd1da09aacf6da26a8d5fd3"
+      "target_digest": "c9b1e840e06eb5be79090cba40e8d209570ffed8552ddf5042a50b43273ff5cc"
     }
   }
 }
