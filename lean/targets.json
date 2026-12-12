@@ -24,6 +24,30 @@
           "value": "这一结论将给出用一致测量在全体密度算符中认证稳定子目标态的判据。只需证明该目标在纯稳定子态中由测量数据唯一确定。"
         }
       },
+      "review": {
+        "boundary_cases": "One qubit is included. The equality of projectors handles global phase. The density operators can be rank deficient, including rank-one projectors.",
+        "correspondence": {
+          "conclusion": "The target projector is the unique positive semidefinite trace-one density operator with the same complete uniform outcome probabilities.",
+          "correspondence": "Definition One yields the full labelled Born law. Under the promise, certification means identifying the target exactly within the finite stabilizer class. For general inputs, exact uniqueness and finite-copy certification at every positive fidelity gap agree by compactness and continuity.",
+          "definitions": "The register is indexed by bit strings. A pure stabilizer state is the projector onto the common fixed line of commuting signed Pauli strings. Uniform data record the labelled law after one shared single-qubit unitary.",
+          "hypotheses": "For every positive qubit count and normalized stabilizer target, assume that every normalized stabilizer competitor with the same full data yields the same projector.",
+          "reviewer": "site-review-FEggW5EfgI1HJd5dHdnHi8Z5kxOVfRxLTkTp2ljATv0",
+          "scope": "The implication covers all positive registers and all pure stabilizer targets satisfying the hypothesis. Its exact-data formulation uses arbitrary fidelity resolution in the operational reading.",
+          "source_statement": "Supplementary Conjecture One on PDF page ten asks whether the stabilizer-state promise can be removed from uniform certification. The following section gives its promised-input interpretation."
+        },
+        "dependencies": "The target imports Mathlib for finite matrices, complex arithmetic, unitarity and positive semidefiniteness. ComplexOrder supplies the scoped order for the standard complex matrix positivity condition.",
+        "domains": "Bit positions and basis outcomes form finite sets. State amplitudes and density entries are complex. Outcome probabilities are real and retain their position labels.",
+        "evidence": {
+          "audit_sha256": "54b831a2148a4471a88b45a762d2b78f9cfd412eedbc5403f09acb133f77bf8e",
+          "owner_pull_request": 2,
+          "proposal_sha256": "f07adafed8e1e7da27da57101de643ff681f5663898f3fa79a1cf9eb36f5379d"
+        },
+        "nonvacuity": "The projector on the all-zero bit string is a stabilizer target. Its deterministic computational-basis outcome determines that projector among positive semidefinite trace-one matrices.",
+        "preparer": "site-publication-4d39f710fc23cd5829daa96c65c8c61ea407f23a",
+        "reviewer": "site-review-FEggW5EfgI1HJd5dHdnHi8Z5kxOVfRxLTkTp2ljATv0",
+        "source_sha256": "c060a897355c8fcc625d4b697b142500b1fa0af7d62ccef55b6cfd5d715e9d07",
+        "target_digest": "c9b1e840e06eb5be79090cba40e8d209570ffed8552ddf5042a50b43273ff5cc"
+      },
       "source": {
         "authors": [
           "Liang Mao",
@@ -37,7 +61,7 @@
         "revision": "4d39f710fc23cd5829daa96c65c8c61ea407f23a",
         "sha256": "c060a897355c8fcc625d4b697b142500b1fa0af7d62ccef55b6cfd5d715e9d07"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c9b1e840e06eb5be79090cba40e8d209570ffed8552ddf5042a50b43273ff5cc"
     }
   }
