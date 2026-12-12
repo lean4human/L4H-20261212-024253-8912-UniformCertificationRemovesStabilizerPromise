@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The one-qubit register is included and the zero-qubit case has no target obligation because the positive-size condition fails.",
+      "clause": "positive-qubit-domain",
+      "conclusion": "For each such size and target the Lean proposition requires the implication from promised uniqueness to unrestricted density uniqueness.",
+      "definitions": "A basis index is a function from the finite set of qubit positions to the two bit values, giving exactly the labelled computational basis.",
+      "dependencies": "Finite index types from Mathlib implement qubit positions and bit values. The finite function type records the label of each outcome.",
+      "hypotheses": "The outer size hypothesis is strict positivity. Normalization and stabilizer membership further specify the target at each register size.",
+      "nonvacuity": "At each positive size the all-zero vector has unit norm and the site Pauli Z operators give a one-dimensional common fixed space.",
+      "quantifiers": "Lean universally quantifies over positive natural numbers of qubits and considers every normalized stabilizer target at that register size.",
+      "scope_and_credit": "The even-chain discussion motivates the question. The original authors state Conjecture One for a stabilizer state of general size.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The common fixed-space condition enforces a single ray even without a separate generator independence predicate. Global phases need no representative choice.",
+      "clause": "pure-stabilizer-projectors",
+      "conclusion": "The matrix of a pure state is the vector times its conjugate transpose. Any two unit representatives of a given ray therefore give the same matrix.",
+      "definitions": "The four explicit matrices are the standard Pauli factors. Each generator is their tensor product with a global sign. Matrix multiplication states pairwise commutation.",
+      "dependencies": "Mathlib supplies finite products, matrix-vector multiplication and complex conjugation. The target explicitly specifies the generators and projector.",
+      "hypotheses": "Each generator fixes the vector, and every simultaneous fixed vector is a complex scalar multiple of it. Normalization ensures that this line has dimension one.",
+      "nonvacuity": "Choosing the site Pauli Z generators gives the all-zero state as an example of an allowed ray at every positive register size.",
+      "quantifiers": "The target and each promised competitor are normalized complex amplitudes. For each, Lean asks for a family indexed by the qubit positions.",
+      "scope_and_credit": "The supplement on promised stabilizer inputs supplies the state class. The four original authors use its even-chain case as an example.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity unitary and every outcome string are included, even when a probability is zero. Distinct position labels are preserved.",
+      "clause": "uniform-measurement-data",
+      "conclusion": "Taking the real part therefore gives precisely the written probability. Pointwise equality means the two states have the same full uniform measurement data.",
+      "definitions": "The finite product of entries gives the tensor power of the shared unitary. Conjugation by this tensor power yields the Born probabilities on its diagonal.",
+      "dependencies": "Mathlib provides the finite unitary group, matrix multiplication and conjugate transpose. Tensor entries are defined by a product over qubit positions.",
+      "hypotheses": "Both competitors and the target represent valid density matrices, so the transformed matrices are Hermitian and their diagonal entries are real.",
+      "nonvacuity": "The identity setting produces the computational-basis distribution and supplies an explicit setting covered by the quantification.",
+      "quantifiers": "The equality requires every single-qubit unitary and then every labelled outcome in the same register, for both compared state matrices.",
+      "scope_and_credit": "Definition One in the original paper puts one common rotation before computational-basis readout. The definition covers all single-qubit unitaries.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Global-phase copies of the target are allowed and yield the same projector. A second distinct stabilizer projector with the same data makes the premise fail.",
+      "clause": "stabilizer-uniqueness-hypothesis",
+      "conclusion": "Any candidate satisfying those conditions and the full data equality must have the same projector. This whole condition is the premise of the outer implication.",
+      "definitions": "The data are compared between the projector of the candidate vector and the projector of the target vector. Equality is equality of the whole matrices.",
+      "dependencies": "The criterion uses the stabilizer, normalization, projector and full-data predicates declared in the same Lean target.",
+      "hypotheses": "The premise assumes uniqueness in the pure stabilizer class. The promised competitor must be both normalized and a stabilizer vector.",
+      "nonvacuity": "The target itself satisfies the competitor conditions and data equality. For the all-zero state the allowed identity measurement already forces uniqueness.",
+      "quantifiers": "After choosing the target, the premise universally quantifies over normalized stabilizer competitors, with equality tested for all settings and outcomes.",
+      "scope_and_credit": "Supplementary PDF page eleven explicitly asks whether the stabilizer-promised supplied state equals a target, and gives an even-chain identification example.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rank-deficient density operators remain included. The operational explanation uses every positive rejection gap below one and allows a smaller acceptance gap.",
+      "clause": "density-operator-uniqueness",
+      "conclusion": "The entire density matrix equals the target projector. A distinct matched density is a counterexample precisely when the promised premise is true for that target.",
+      "definitions": "Mathlib positive semidefiniteness requires a Hermitian matrix with nonnegative complex quadratic form. The scoped order interprets this as real nonnegativity.",
+      "dependencies": "The scoped complex order supplies the order instance for matrix positivity. Trace and state-data equality keep the same definitions as the earlier target.",
+      "hypotheses": "The trace equals one and the full uniform data coincide with the target projector. Positive semidefiniteness allows all ranks and includes mixed inputs.",
+      "nonvacuity": "The normalized target projector is itself an allowed density. At fidelity one a density is that projector, enabling the compact separation argument.",
+      "quantifiers": "Once promised uniqueness holds, the conclusion universally quantifies over every complex matrix on the same register that satisfies the density conditions.",
+      "scope_and_credit": "The odd open-chain theorem gives a protocol for its specified graph target. Conjecture One asks the general implication for all qualifying stabilizer targets.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f07adafed8e1e7da27da57101de643ff681f5663898f3fa79a1cf9eb36f5379d",
+  "repository": "lean4human/L4H-20261212-024253-8912-UniformCertificationRemovesStabilizerPromise",
+  "reviewer_operation": "site-review-FEggW5EfgI1HJd5dHdnHi8Z5kxOVfRxLTkTp2ljATv0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Conjecture One and the two source definitions determine all five clauses covering positive register size, the pure stabilizer target class, full uniform Born data, uniqueness among the promised class, and the implication to uniqueness among density operators. The promised class is finite at each register size. For arbitrary inputs, compactness and continuity convert exact uniqueness to a finite test at any chosen positive rejection gap, whereas a distinct density with the same data has equal transcript laws. The quantitative thresholds in Theorem One pertain to its own graph-state protocol.",
+  "source_digest": "c060a897355c8fcc625d4b697b142500b1fa0af7d62ccef55b6cfd5d715e9d07",
+  "target_id": "proposition"
+}

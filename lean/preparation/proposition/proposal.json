@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $n$ and every pure stabilizer target on $n$ qubits",
+      "id": "positive-qubit-domain",
+      "lean_fragment": "  ∀ n : ℕ, 0 < n →\n    let Bits := Fin n → Fin 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A pure stabilizer state is the projector $P_v=|v\\rangle\\langle v|$ for a unit vector $v$ spanning the common $+1$ eigenspace of $n$ pairwise commuting signed Pauli strings. Each such string is an overall sign times a tensor product of factors from $I,X,Y,Z$. Equality of projectors identifies unit vectors up to global phase.",
+      "id": "pure-stabilizer-projectors",
+      "lean_fragment": "let pauli : Fin 4 → Matrix (Fin 2) (Fin 2) ℂ :=\n      ![!![1, 0; 0, 1], !![0, 1; 1, 0], !![0, -Complex.I; Complex.I, 0], !![1, 0; 0, -1]]\n    let normalized : (Bits → ℂ) → Prop := fun v =>\n      Finset.univ.sum (fun b : Bits => star (v b) * v b) = 1\n    let projector : (Bits → ℂ) → Matrix Bits Bits ℂ := fun v a b =>\n      v a * star (v b)\n    let stabilizer : (Bits → ℂ) → Prop := fun v =>\n      ∃ generators : Fin n → Matrix Bits Bits ℂ,\n        (∀ i : Fin n, ∃ (negative : Bool) (factors : Fin n → Fin 4),\n          generators i = (fun a b : Bits =>\n            (if negative = true then (-1 : ℂ) else 1) *\n              Finset.univ.prod (fun q : Fin n => pauli (factors q) (a q) (b q)))) ∧\n        (∀ i j : Fin n, generators i * generators j = generators j * generators i) ∧\n        (∀ i : Fin n, Matrix.mulVec (generators i) v = v) ∧\n        (∀ w : Bits → ℂ, (∀ i : Fin n, Matrix.mulVec (generators i) w = w) →\n          ∃ c : ℂ, w = (fun b => c * v b))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here full uniform measurement data consist of the probabilities\n$$p_\\rho(U,b)=\\langle b|U^{\\otimes n}\\rho (U^{\\otimes n})^\\dagger|b\\rangle$$\nfor every single-qubit unitary $U\\in\\mathrm{U}(2)$ and every labelled computational-basis outcome $b\\in\\{0,1\\}^n$.",
+      "id": "uniform-measurement-data",
+      "lean_fragment": "let uniformProbability : Matrix Bits Bits ℂ → Matrix (Fin 2) (Fin 2) ℂ → Bits → ℝ :=\n      fun ρ U b =>\n        let rotation : Matrix Bits Bits ℂ := fun a c =>\n          Finset.univ.prod (fun i : Fin n => U (a i) (c i))\n        ((rotation * ρ * Matrix.conjTranspose rotation) b b).re\n    let sameUniformData : Matrix Bits Bits ℂ → Matrix Bits Bits ℂ → Prop := fun ρ σ =>\n      ∀ U : Matrix (Fin 2) (Fin 2) ℂ, U ∈ Matrix.unitaryGroup (Fin 2) ℂ →\n        ∀ b : Bits, uniformProbability ρ U b = uniformProbability σ U b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the hypothesis, every normalized stabilizer vector $\\phi$ with $p_{P_\\phi}(U,b)=p_{P_\\psi}(U,b)$ for all $U,b$ must satisfy $P_\\phi=P_\\psi$.",
+      "id": "stabilizer-uniqueness-hypothesis",
+      "lean_fragment": "∀ ψ : Bits → ℂ, normalized ψ → stabilizer ψ →\n      (∀ φ : Bits → ℂ, normalized φ → stabilizer φ →\n        sameUniformData (projector φ) (projector ψ) → projector φ = projector ψ) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjectured conclusion asks that every positive semidefinite, trace-one $\\rho$ with $p_\\rho(U,b)=p_{P_\\psi}(U,b)$ for all $U,b$ satisfy $\\rho=P_\\psi$.",
+      "id": "density-operator-uniqueness",
+      "lean_fragment": "∀ ρ : Matrix Bits Bits ℂ, ρ.PosSemidef → Matrix.trace ρ = 1 →\n        sameUniformData ρ (projector ψ) → ρ = projector ψ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4d39f710fc23cd5829daa96c65c8c61ea407f23a",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition states the implication using complete labelled outcome probabilities and equality of projectors. Uniqueness among arbitrary inputs gives finite-copy certification at any fixed positive fidelity gap through compactness, continuity, and repeated measurements.",
+      "credit": "Liang Mao, Yifei Wang, Yingfei Gu, and Chengshu Li posed Conjecture One. Their supplement proves identification for an even-chain example under the stabilizer promise. Their first theorem gives an unrestricted-input certification guarantee for the odd open-chain target.",
+      "motivation": "Uniform measurements apply the same single-qubit rotation to an entire register. The conjecture asks whether the ability to identify a stabilizer target uniquely within the class of pure stabilizer states suffices for certification among all density operators.",
+      "statement": "For every positive integer $n$ and every pure stabilizer target on $n$ qubits $P_\\psi=|\\psi\\rangle\\langle\\psi|$, suppose $P_\\psi$ is the only pure stabilizer state with its full uniform measurement data. Is $P_\\psi$ then the only density operator with those data?\n\nHere full uniform measurement data consist of the probabilities\n$$p_\\rho(U,b)=\\langle b|U^{\\otimes n}\\rho (U^{\\otimes n})^\\dagger|b\\rangle$$\nfor every single-qubit unitary $U\\in\\mathrm{U}(2)$ and every labelled computational-basis outcome $b\\in\\{0,1\\}^n$. In the hypothesis, every normalized stabilizer vector $\\phi$ with $p_{P_\\phi}(U,b)=p_{P_\\psi}(U,b)$ for all $U,b$ must satisfy $P_\\phi=P_\\psi$. The conjectured conclusion asks that every positive semidefinite, trace-one $\\rho$ with $p_\\rho(U,b)=p_{P_\\psi}(U,b)$ for all $U,b$ satisfy $\\rho=P_\\psi$.",
+      "title": "Removing the stabilizer-state promise in uniform quantum state certification"
+    },
+    "zh": {
+      "contribution": "Lean 用全部带位置标签的结果概率和投影相等来表达这一蕴涵。对任意固定的正保真度间隔，可用紧致性、连续性和重复测量，把全体密度算符中的数据唯一性转化为有限副本认证。",
+      "credit": "毛亮、王逸飞、顾颖飞、李成疏提出猜想一。补充材料证明了偶数链示例在稳定子态承诺下的识别。正文定理一为奇数开链目标给出允许任意密度算符作为输入的认证保证。",
+      "motivation": "一致测量对整个寄存器的各量子比特施加同一个单量子比特旋转。猜想问，若能在纯稳定子态中唯一识别稳定子目标，是否就能在全体密度算符中认证该目标。",
+      "statement": "对每个正整数 $n$ 和每个 $n$ 量子比特的纯稳定子目标态 $P_\\psi=|\\psi\\rangle\\langle\\psi|$，假设在所有纯稳定子态中，只有 $P_\\psi$ 具有它的完整一致测量数据。那么，在所有密度算符中，是否也只有 $P_\\psi$ 具有这些数据？\n\n完整一致测量数据包括以下概率\n$$p_\\rho(U,b)=\\langle b|U^{\\otimes n}\\rho (U^{\\otimes n})^\\dagger|b\\rangle$$\n其中 $U\\in\\mathrm{U}(2)$ 遍历所有单量子比特酉矩阵，$b\\in\\{0,1\\}^n$ 遍历所有保留比特位置标签的计算基测量结果。前提要求每个满足对所有 $U,b$ 均有 $p_{P_\\phi}(U,b)=p_{P_\\psi}(U,b)$ 的归一化稳定子向量 $\\phi$ 都给出 $P_\\phi=P_\\psi$。猜想的结论要求每个满足对所有 $U,b$ 均有 $p_\\rho(U,b)=p_{P_\\psi}(U,b)$ 的半正定、迹为一的 $\\rho$ 都等于 $P_\\psi$。",
+      "title": "一致量子态认证中稳定子态承诺的移除"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-024253-8912-UniformCertificationRemovesStabilizerPromise",
+  "review_scope": {
+    "boundary_cases": "One qubit is included. The equality of projectors handles global phase. The density operators can be rank deficient, including rank-one projectors.",
+    "correspondence": {
+      "conclusion": "The target projector is the unique positive semidefinite trace-one density operator with the same complete uniform outcome probabilities.",
+      "correspondence": "Definition One yields the full labelled Born law. Under the promise, certification means identifying the target exactly within the finite stabilizer class. For general inputs, exact uniqueness and finite-copy certification at every positive fidelity gap agree by compactness and continuity.",
+      "definitions": "The register is indexed by bit strings. A pure stabilizer state is the projector onto the common fixed line of commuting signed Pauli strings. Uniform data record the labelled law after one shared single-qubit unitary.",
+      "hypotheses": "For every positive qubit count and normalized stabilizer target, assume that every normalized stabilizer competitor with the same full data yields the same projector.",
+      "reviewer": "site-review-FEggW5EfgI1HJd5dHdnHi8Z5kxOVfRxLTkTp2ljATv0",
+      "scope": "The implication covers all positive registers and all pure stabilizer targets satisfying the hypothesis. Its exact-data formulation uses arbitrary fidelity resolution in the operational reading.",
+      "source_statement": "Supplementary Conjecture One on PDF page ten asks whether the stabilizer-state promise can be removed from uniform certification. The following section gives its promised-input interpretation."
+    },
+    "dependencies": "The target imports Mathlib for finite matrices, complex arithmetic, unitarity and positive semidefiniteness. ComplexOrder supplies the scoped order for the standard complex matrix positivity condition.",
+    "domains": "Bit positions and basis outcomes form finite sets. State amplitudes and density entries are complex. Outcome probabilities are real and retain their position labels.",
+    "nonvacuity": "The projector on the all-zero bit string is a stabilizer target. Its deterministic computational-basis outcome determines that projector among positive semidefinite trace-one matrices.",
+    "preparer": "site-publication-4d39f710fc23cd5829daa96c65c8c61ea407f23a",
+    "reviewer": "site-review-FEggW5EfgI1HJd5dHdnHi8Z5kxOVfRxLTkTp2ljATv0",
+    "source_sha256": "c060a897355c8fcc625d4b697b142500b1fa0af7d62ccef55b6cfd5d715e9d07",
+    "target_digest": "c9b1e840e06eb5be79090cba40e8d209570ffed8552ddf5042a50b43273ff5cc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Liang Mao",
+      "Yifei Wang",
+      "Yingfei Gu",
+      "Chengshu Li"
+    ],
+    "locator": "Conjecture One in the Two Conjectures section, page two of the supplementary materials, page ten of the PDF.",
+    "path": "README.md",
+    "prior_credit": "Mao, Wang, Gu, and Li posed the conjecture and proved identification of the even-chain example under the stabilizer promise in the following supplementary section. Their first theorem gives a certification guarantee for the odd open chain with arbitrary input density operators.",
+    "revision": "4d39f710fc23cd5829daa96c65c8c61ea407f23a",
+    "sha256": "c060a897355c8fcc625d4b697b142500b1fa0af7d62ccef55b6cfd5d715e9d07"
+  },
+  "source_digest": "c060a897355c8fcc625d4b697b142500b1fa0af7d62ccef55b6cfd5d715e9d07",
+  "sources": {
+    "README.md": {
+      "sha256": "c060a897355c8fcc625d4b697b142500b1fa0af7d62ccef55b6cfd5d715e9d07"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped ComplexOrder in\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n →\n    let Bits := Fin n → Fin 2\n    let pauli : Fin 4 → Matrix (Fin 2) (Fin 2) ℂ :=\n      ![!![1, 0; 0, 1], !![0, 1; 1, 0], !![0, -Complex.I; Complex.I, 0], !![1, 0; 0, -1]]\n    let normalized : (Bits → ℂ) → Prop := fun v =>\n      Finset.univ.sum (fun b : Bits => star (v b) * v b) = 1\n    let projector : (Bits → ℂ) → Matrix Bits Bits ℂ := fun v a b =>\n      v a * star (v b)\n    let stabilizer : (Bits → ℂ) → Prop := fun v =>\n      ∃ generators : Fin n → Matrix Bits Bits ℂ,\n        (∀ i : Fin n, ∃ (negative : Bool) (factors : Fin n → Fin 4),\n          generators i = (fun a b : Bits =>\n            (if negative = true then (-1 : ℂ) else 1) *\n              Finset.univ.prod (fun q : Fin n => pauli (factors q) (a q) (b q)))) ∧\n        (∀ i j : Fin n, generators i * generators j = generators j * generators i) ∧\n        (∀ i : Fin n, Matrix.mulVec (generators i) v = v) ∧\n        (∀ w : Bits → ℂ, (∀ i : Fin n, Matrix.mulVec (generators i) w = w) →\n          ∃ c : ℂ, w = (fun b => c * v b))\n    let uniformProbability : Matrix Bits Bits ℂ → Matrix (Fin 2) (Fin 2) ℂ → Bits → ℝ :=\n      fun ρ U b =>\n        let rotation : Matrix Bits Bits ℂ := fun a c =>\n          Finset.univ.prod (fun i : Fin n => U (a i) (c i))\n        ((rotation * ρ * Matrix.conjTranspose rotation) b b).re\n    let sameUniformData : Matrix Bits Bits ℂ → Matrix Bits Bits ℂ → Prop := fun ρ σ =>\n      ∀ U : Matrix (Fin 2) (Fin 2) ℂ, U ∈ Matrix.unitaryGroup (Fin 2) ℂ →\n        ∀ b : Bits, uniformProbability ρ U b = uniformProbability σ U b\n    ∀ ψ : Bits → ℂ, normalized ψ → stabilizer ψ →\n      (∀ φ : Bits → ℂ, normalized φ → stabilizer φ →\n        sameUniformData (projector φ) (projector ψ) → projector φ = projector ψ) →\n      ∀ ρ : Matrix Bits Bits ℂ, ρ.PosSemidef → Matrix.trace ρ = 1 →\n        sameUniformData ρ (projector ψ) → ρ = projector ψ\n",
+    "state": "preparing",
+    "target_digest": "c9b1e840e06eb5be79090cba40e8d209570ffed8552ddf5042a50b43273ff5cc"
+  },
+  "target_id": "proposition"
+}
