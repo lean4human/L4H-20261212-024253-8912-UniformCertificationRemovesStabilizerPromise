@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The domain includes the one qubit case. The empty register falls outside the physical problem and outside the positive size premise.",
+      "clause": "positive-qubit-domain",
+      "conclusion": "The remaining certification implication is asserted for each positive qubit count, with the qubit count shared by the target and both classes of competitors.",
+      "definitions": "A basis outcome is a labelled function from the qubit positions to a two element set, giving the computational basis of the qubit register.",
+      "dependencies": "The index type and its finite product use Mathlib and fix the same positions for the measurement outcomes and matrix indices.",
+      "hypotheses": "The positive size assumption precedes the choice of a normalized stabilizer target and applies uniformly across all target instances.",
+      "nonvacuity": "The domain contains each positive register size. The all zero basis ray provides a stabilizer target through the individual Pauli Z operators.",
+      "quantifiers": "The qubit count is universally quantified over natural numbers and the next implication requires a strictly positive count.",
+      "scope_and_credit": "The qubit register model comes from Definition One and the certification setting of Mao, Wang, Gu, and Li.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Identity factors and either overall sign are allowed. The nonzero unit vector and one dimensional fixed space enforce the standard stabilizer state condition.",
+      "clause": "pure-stabilizer-projectors",
+      "conclusion": "Every common fixed vector is a complex scalar multiple of the unit vector, making the fixed space a line with the stated rank one projector.",
+      "definitions": "The four listed matrices are the identity and the Pauli matrices. Each generator is a sign times their sitewise tensor product.",
+      "dependencies": "Matrix products encode commutation and matrix vector products encode the fixed space. Complex conjugation in the second index forms the projector.",
+      "hypotheses": "Normalization requires squared norm one. The generators commute pairwise and each fixes the vector with eigenvalue plus one.",
+      "nonvacuity": "Individual site Pauli Z operators witness the condition for the all zero vector on every positive register. The vector then has squared norm one.",
+      "quantifiers": "For each relevant vector the definition quantifies over a family of generators indexed by the qubit positions and over every common fixed vector.",
+      "scope_and_credit": "The Pauli generator model matches the supplemental stabilizer description. Equality of projectors expresses equality of physical pure states.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity setting is included. At one qubit the tensor product reduces to the ordinary unitary, with each basis outcome still individually labelled.",
+      "clause": "uniform-measurement-data",
+      "conclusion": "Equality at each labelled outcome gives equality of each complete probability law and hence of the complete accessible uniform data.",
+      "definitions": "The common unitary is tensored over the qubit positions. The measured probability is the corresponding real diagonal entry after unitary conjugation.",
+      "dependencies": "Definition One supplies the shared rotation and computational basis readout. Positive semidefiniteness makes the conjugated diagonal real.",
+      "hypotheses": "The two laws are compared at the same unitary and the same labelled outcome. In both comparison classes the matrices are density operators.",
+      "nonvacuity": "Identity is a valid measurement setting and the all zero string is an outcome. On identical densities all the comparisons hold by equality.",
+      "quantifiers": "Equality of the data ranges over every single qubit unitary and every labelled bit string for each of those settings.",
+      "scope_and_credit": "The source measures uniform rotations with position resolved readout, including the subset correlations discussed immediately after Definition One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Two unit vectors differing by a global phase represent the same projector. Distinct stabilizer projectors with equal data make the premise false for those targets.",
+      "clause": "stabilizer-uniqueness-hypothesis",
+      "conclusion": "The resulting universal uniqueness claim among pure stabilizer projectors is the antecedent of the conjectured promise removal.",
+      "definitions": "The target and competitors are represented by their rank one projectors. Their full laws are the same at every setting and labelled outcome.",
+      "dependencies": "This clause uses normalization, the Pauli fixed line definition, the projector constructor and the equality of complete uniform measurement data.",
+      "hypotheses": "The competitor is normalized, satisfies the stabilizer condition and has full data equal to the target data before projector equality is required.",
+      "nonvacuity": "The target itself meets the competitor conditions. Finiteness of the stabilizer rays makes a finite separating collection of settings possible when uniqueness holds.",
+      "quantifiers": "For each normalized pure stabilizer target, the premise quantifies universally over all normalized pure stabilizer competitors on the same register.",
+      "scope_and_credit": "The first conjecture and the supplemental section on promised stabilizer inputs supply this antecedent. The specific even chain illustrates that premise.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Density matrices of every allowed rank are included. The target projector has trace one and belongs to the boundary of the positive semidefinite state set.",
+      "clause": "density-operator-uniqueness",
+      "conclusion": "The conjectured implication yields equality of the entire density matrix with the target rank one projector.",
+      "definitions": "The density operator is positive semidefinite with trace one, and the target is the projector of the normalized stabilizer vector.",
+      "dependencies": "Continuity and compactness connect uniqueness to finite independent copy certification at arbitrary fidelity resolution. The Lean conclusion is an exact matrix equality.",
+      "hypotheses": "Besides positive semidefiniteness and trace one, the operator must match the target outcome probability at every shared setting and labelled result.",
+      "nonvacuity": "The target projector is a positive semidefinite trace one matrix with its own full data, so the class of matching densities is nonempty.",
+      "quantifiers": "After the promised uniqueness premise, the conclusion quantifies over every density operator on the same register, including pure and mixed operators.",
+      "scope_and_credit": "Mao, Wang, Gu, and Li posed this implication in Conjecture One. Their Theorem One supplies a separate certification guarantee for the odd open chain.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a26cd988f2c34d24aa30a0f243e991599752273f5926b753f737fca1997d27c3",
+  "repository": "lean4human/L4H-20261212-024253-8912-UniformCertificationRemovesStabilizerPromise",
+  "reviewer_operation": "site-review-LPmMoPJn3maU1fddcP_cq1RLk2X-8pVhfo6Jiqk57RU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The authors pose Conjecture One in the Two Conjectures section. Definition One fixes the shared rotation and labelled outcomes, and the supplement on stabilizer states gives equality with the target as the promised task. Finitely many stabilizer rays let exact distinguishability yield a test with arbitrarily small positive error on enough independent copies. For unrestricted states and each chosen fidelity gap, compactness of the low fidelity set gives finitely many separating probabilities when the target has a unique full law. Continuity preserves a positive margin in a sufficiently small high fidelity neighbourhood, and empirical estimates yield the stated acceptance and rejection guarantees. An equal law gives identical transcript probabilities even for adaptive setting choices. A distinct density with such a law has fidelity below one and falls in the rejection range for some positive gap. This accounts for the exact uniqueness implication and its direction, with the odd chain theorem and even chain example credited at their own stated scope.",
+  "source_digest": "0f36193a8db580ce9876d13f3f5a99bcef7553f8370f3348e6043cca5e92fc64",
+  "target_id": "proposition"
+}
