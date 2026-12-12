@@ -24,6 +24,30 @@
           "value": "这一结论将给出用一致测量在全体密度算符中认证稳定子目标态的判据。只需证明该目标在纯稳定子态中由测量数据唯一确定。"
         }
       },
+      "review": {
+        "boundary_cases": "The smallest register has one qubit. Equality is at the level of projectors, so all phase representatives belong to the same pure state.",
+        "correspondence": {
+          "conclusion": "Every positive semidefinite matrix of trace one having identical complete measurement data equals the target projector.",
+          "correspondence": "The exact uniqueness formulation uses Definition One and the supplement on promised stabilizer inputs. With unrestricted inputs, every low fidelity compact set can be separated from the target by a finite family of outcome probabilities when the target is uniquely determined.",
+          "definitions": "A common single qubit unitary acts at every site before computational basis readout. Stabilizer rays are common fixed lines of commuting signed Pauli strings.",
+          "hypotheses": "Each positive register and normalized stabilizer target is considered. Every normalized stabilizer competitor with identical full data must have the same projector.",
+          "reviewer": "site-review-LPmMoPJn3maU1fddcP_cq1RLk2X-8pVhfo6Jiqk57RU",
+          "scope": "The conjecture covers all positive qubit counts and all stabilizer targets satisfying the premise. The finite test interpretation is at arbitrary fidelity resolution.",
+          "source_statement": "Conjecture One in the Two Conjectures section on page ten asks whether the stabilizer state promise can be removed from uniform certification."
+        },
+        "dependencies": "The target imports Mathlib and defines its state and measurement objects internally. The fixed TrureTuring refutation concerns the independently posed purity promise conjecture.",
+        "domains": "Qubit positions and labelled computational outcomes are finite. State vectors and density matrices have complex entries, and measurement probabilities are real.",
+        "evidence": {
+          "audit_sha256": "1929ddd41fd8127a214a5004075752ecb32a3ec1cd284866c4f9cf10d5ff7fb8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a26cd988f2c34d24aa30a0f243e991599752273f5926b753f737fca1997d27c3"
+        },
+        "nonvacuity": "The all zero basis state is stabilized by the site Pauli Z operators and its deterministic computational basis law already identifies that projector.",
+        "preparer": "site-publication-eb03f161a4310aeef8637f51e3302339694ef8d7",
+        "reviewer": "site-review-LPmMoPJn3maU1fddcP_cq1RLk2X-8pVhfo6Jiqk57RU",
+        "source_sha256": "0f36193a8db580ce9876d13f3f5a99bcef7553f8370f3348e6043cca5e92fc64",
+        "target_digest": "e815642d5e5ca35166140da5b197fc100af306d75fd1da09aacf6da26a8d5fd3"
+      },
       "source": {
         "authors": [
           "Liang Mao",
@@ -37,7 +61,7 @@
         "revision": "eb03f161a4310aeef8637f51e3302339694ef8d7",
         "sha256": "0f36193a8db580ce9876d13f3f5a99bcef7553f8370f3348e6043cca5e92fc64"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e815642d5e5ca35166140da5b197fc100af306d75fd1da09aacf6da26a8d5fd3"
     }
   }
