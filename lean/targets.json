@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-024253-8912-UniformCertificationRemovesStabilizerPromise",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $n$ and every pure stabilizer target on $n$ qubits $P_\\psi=|\\psi\\rangle\\langle\\psi|$, suppose $P_\\psi$ is the only pure stabilizer state with its full uniform measurement data. Is $P_\\psi$ then the only density operator with those data?\n\nHere full uniform measurement data consist of the probabilities\n$$p_\\rho(U,b)=\\langle b|U^{\\otimes n}\\rho (U^{\\otimes n})^\\dagger|b\\rangle$$\nfor every single-qubit unitary $U\\in\\mathrm{U}(2)$ and every labelled computational-basis outcome $b\\in\\{0,1\\}^n$. In the hypothesis, every normalized stabilizer vector $\\phi$ with $p_{P_\\phi}(U,b)=p_{P_\\psi}(U,b)$ for all $U,b$ must satisfy $P_\\phi=P_\\psi$. The conjectured conclusion asks that every positive semidefinite, trace-one $\\rho$ with $p_\\rho(U,b)=p_{P_\\psi}(U,b)$ for all $U,b$ satisfy $\\rho=P_\\psi$.",
+          "title": "Removing the stabilizer-state promise in uniform quantum state certification",
+          "value": "This would give a criterion for when a stabilizer target can be certified by uniform measurements against arbitrary density operators. It would suffice to establish uniqueness among pure stabilizer states."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$ 和每个 $n$ 量子比特的纯稳定子目标态 $P_\\psi=|\\psi\\rangle\\langle\\psi|$，假设在所有纯稳定子态中，只有 $P_\\psi$ 具有它的完整一致测量数据。那么，在所有密度算符中，是否也只有 $P_\\psi$ 具有这些数据？\n\n完整一致测量数据包括以下概率\n$$p_\\rho(U,b)=\\langle b|U^{\\otimes n}\\rho (U^{\\otimes n})^\\dagger|b\\rangle$$\n其中 $U\\in\\mathrm{U}(2)$ 遍历所有单量子比特酉矩阵，$b\\in\\{0,1\\}^n$ 遍历所有保留比特位置标签的计算基测量结果。前提要求每个满足对所有 $U,b$ 均有 $p_{P_\\phi}(U,b)=p_{P_\\psi}(U,b)$ 的归一化稳定子向量 $\\phi$ 都给出 $P_\\phi=P_\\psi$。猜想的结论要求每个满足对所有 $U,b$ 均有 $p_\\rho(U,b)=p_{P_\\psi}(U,b)$ 的半正定、迹为一的 $\\rho$ 都等于 $P_\\psi$。",
+          "title": "一致量子态认证中稳定子态承诺的移除",
+          "value": "这一结论将给出用一致测量在全体密度算符中认证稳定子目标态的判据。只需证明该目标在纯稳定子态中由测量数据唯一确定。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Liang Mao",
+          "Yifei Wang",
+          "Yingfei Gu",
+          "Chengshu Li"
+        ],
+        "locator": "Conjecture One in the Two Conjectures section, page two of the supplementary materials, page ten of the PDF.",
+        "path": "README.md",
+        "prior_credit": "Mao, Wang, Gu, and Li posed the conjecture and proved identification of the even-chain example under the stabilizer promise in the following supplementary section. Their first theorem gives a certification guarantee for the odd open chain with arbitrary input density operators.",
+        "revision": "eb03f161a4310aeef8637f51e3302339694ef8d7",
+        "sha256": "0f36193a8db580ce9876d13f3f5a99bcef7553f8370f3348e6043cca5e92fc64"
+      },
+      "state": "preparing",
+      "target_digest": "e815642d5e5ca35166140da5b197fc100af306d75fd1da09aacf6da26a8d5fd3"
+    }
+  }
 }
